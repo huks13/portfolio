@@ -149,7 +149,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
       <figcaption>가상 공장 운전 화면 (측정을 마친 셀이 아래 컨베이어로 한 개씩 나감)</figcaption>
     </figure>
     <h3>문제 해결</h3>
-    <p><b>측정기 4대에서 나온 셀이 한 컨베이어에서 겹침</b></p>
+    <p><b>1. 측정기 4대에서 나온 셀이 한 컨베이어에서 겹침</b></p>
     <ul>
       <li>문제: 측정을 마친 셀이 동시에 나오면 합류 컨베이어에서 부딪힘</li>
       <li>조치: 출구 끝에서 셀을 잠깐 세우고, 한 곳이 내보내면 나머지는 3초 기다린 뒤 차례로 내보냄</li>
@@ -159,6 +159,12 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
       <img src="media/ladder_merge.png" alt="GX Works2 래더. 출구 센서에 셀이 있고 합류가 비어 있으면 내보내기 시작, 내보내는 동안 합류 사용 중 표시, 3초 뒤 표시를 끄는 회로" width="1325" height="1015" loading="lazy">
       <figcaption>직접 작성한 합류 순서 래더 (4대가 표시 하나를 같이 보고 차례를 정함)</figcaption>
     </figure>
+    <p><b>2. 재측정 표시가 꺼지지 않음</b></p>
+    <ul>
+      <li>문제: 재측정이 한 번 나오면, 그 측정기에서는 다음 셀도 계속 재측정으로 나옴</li>
+      <li>원인: 측정이 끝나도 재측정 표시를 끄지 않음 (측정기 1만 넣고 2~4에 빠뜨림)</li>
+      <li>조치: 4대 모두 측정이 끝날 때마다 표시를 끄도록 수정</li>
+    </ul>
     <h3>결과 (12.01 중간 점검)</h3>
     <ul>
       <li>약 15초에 셀 1개 처리, 막힘·충돌 없음</li>
