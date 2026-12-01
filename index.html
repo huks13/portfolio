@@ -140,6 +140,10 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
       <li>전압·저항 측정값으로 A/B/C 등급, 불량(NG), 재측정 판정 (등급 코드는 다음 공정에 전달)</li>
       <li>불량·재측정 비율을 상수로 조절해 시연 상황에 맞게 변경</li>
     </ul>
+    <figure class="diagram">
+      <img src="media/ladder_grade.png" alt="GX Works2 래더. 측정기 Busy 상승 순간 스톱워치 값으로 전압과 저항을 만들고, 불량 스톱워치 값에 따라 범위 밖 값으로 바꾸고, 전압×저항을 비교해 등급 1·2·3, 범위 밖이면 9, 재측정이면 5를 넣는 회로" width="1060" height="2170" loading="lazy">
+      <figcaption>직접 작성한 측정·판정 래더 (측정기 1 기준). 측정이 끝나는 순간 전압(3.50~3.80 V)·저항(15~60 mΩ)을 만들고, 전압×저항으로 A(1)·B(2)·C(3), 범위를 벗어나면 NG(9), 재측정 대상은 5로 판정</figcaption>
+    </figure>
     <figure>
       <video src="media/digital_twin.mp4" poster="media/digital_twin_poster.jpg" controls playsinline muted preload="metadata"></video>
       <figcaption>Factory I/O 가상 공정 운전 장면. 로봇이 측정기에 셀을 넣고, 측정이 끝난 셀은 출구 벨트를 거쳐 아래 합류 컨베이어로 한 대씩 나감</figcaption>
