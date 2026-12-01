@@ -140,6 +140,10 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
       <li>전압·저항 측정값으로 A/B/C 등급, 불량(NG), 재측정 판정 (등급 코드는 다음 공정에 전달)</li>
       <li>불량·재측정 비율을 상수로 조절해 시연 상황에 맞게 변경</li>
     </ul>
+    <figure>
+      <video src="media/digital_twin.mp4" poster="media/digital_twin_poster.jpg" controls playsinline muted preload="metadata"></video>
+      <figcaption>Factory I/O 가상 공정 운전 장면. 로봇이 측정기에 셀을 넣고, 측정이 끝난 셀은 출구 벨트를 거쳐 아래 합류 컨베이어로 한 대씩 나감</figcaption>
+    </figure>
     <h3>문제 해결</h3>
     <p><b>1. 측정기 4대에서 나온 셀이 합류 지점에서 겹침</b></p>
     <ul>
@@ -147,6 +151,10 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
       <li>조치: 출구 끝 센서에서 셀을 세우고, 4대가 함께 쓰는 "내보내는 중" 표시와 3초 타이머로 한 번에 한 대씩만 내보냄</li>
       <li>확인: 재측정 비율을 33%까지 올려도 막힘·충돌 없음, 20분 동안 동시 배출 5번을 실제로 막음</li>
     </ul>
+    <figure class="diagram">
+      <img src="media/ladder_merge.png" alt="GX Works2 래더. 출구 센서가 켜지고 합류 사용 중이 아니면 배출중 SET, 배출중이면 합류 사용 중 SET, 합류 사용 중이면 3초 타이머, 센서 하강에서 배출중 RST, 타이머 완료 시 합류 사용 중과 타이머 RST" width="1325" height="1015" loading="lazy">
+      <figcaption>직접 작성한 합류 내보내기 래더 (측정기 1 기준, 2~4도 같은 구조)</figcaption>
+    </figure>
     <p><b>2. 시험 중 찾은 래더 오류</b></p>
     <ul>
       <li>재측정 표시를 지우지 않아 한 번 걸린 측정기가 계속 재측정만 내보내던 문제 수정</li>
