@@ -147,12 +147,13 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
     <h3>내가 한 일</h3>
     <ul>
       <li>측정기 4대 배분: 측정 시간이 셀 투입 간격보다 길어 셀이 밀렸다. 측정기를 4대 두고, 셀을 옆으로 밀어 보내는 팔(Pivot Arm)로 비어 있는 측정기에만 보냈다.</li>
-      <li>등급 판정: 실제 장비가 없어 측정값(전압·저항)은 PLC가 정해진 범위 안에서 만들었다. 기준값을 정해 비교 명령으로 A·B·C 등급을 나누고, 범위에 들어오지 못하면 NG, 측정이 제대로 안 된 경우는 재측정으로 보냈다.</li>
+      <li>측정값 만들기: 실제 장비가 없어 측정값이 매번 다르게 나오도록 PLC가 한 바퀴 돌 때마다 1씩 올라가는 스톱워치 값을 만들었다. 셀이 측정기에 들어온 순간의 값을 전압(3.50~3.80 V)·저항(15~60 mΩ)으로 썼다. 불량·재측정용 스톱워치도 따로 두어 불량은 약 3%, 재측정은 약 4% 나오게 했다.</li>
+      <li>등급 판정: 기준값을 정해 비교 명령으로 A·B·C 등급을 나누고, 범위에 들어오지 못하면 NG, 재측정 조건에 걸리면 재측정으로 보냈다.</li>
       <li>합류: 측정기 4대의 출구가 컨베이어 하나로 모인다. 한 대가 내보내는 동안 나머지는 기다리고, 3초 간격으로 한 대씩 차례로 내보내게 했다.</li>
     </ul>
     <figure class="diagram">
-      <img src="media/ladder_grade.png" alt="GX Works2 래더. 측정이 끝나면 전압과 저항 값을 만들고, 기준값과 비교해 A·B·C 등급, 범위를 벗어나면 NG로 판정하는 회로" width="1060" height="2170" loading="lazy">
-      <figcaption>직접 작성한 측정·판정 래더 (기준값과 비교해 A·B·C, 범위를 벗어나면 NG)</figcaption>
+      <a href="media/ladder_grade.png" target="_blank" rel="noopener"><img src="media/ladder_grade.png" alt="GX Works2 래더. 측정이 끝나면 전압과 저항 값을 만들고, 기준값과 비교해 A·B·C 등급, 범위를 벗어나면 NG로 판정하는 회로" width="1060" height="2170" loading="lazy"></a>
+      <figcaption>직접 작성한 측정·판정 래더 (기준값과 비교해 A·B·C, 범위를 벗어나면 NG) · 누르면 크게 보기</figcaption>
     </figure>
     <figure>
       <video src="media/digital_twin.mp4" poster="media/digital_twin_poster.jpg" controls playsinline muted preload="metadata"></video>
@@ -166,8 +167,8 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
       <li>확인: 20분 시험에서 동시에 나오려던 5번을 모두 막음, 충돌 없음</li>
     </ul>
     <figure class="diagram">
-      <img src="media/ladder_merge_gx.png" alt="GX Works2 래더 화면. 측정기4 출구 센서에 셀이 있고 합류가 비어 있으면 배출 시작, 배출 중엔 합류 사용 중 표시, 3초 타이머 뒤 표시를 끄는 회로" width="685" height="841" loading="lazy">
-      <figcaption>직접 작성한 합류 순서 래더 (GX Works2 화면, 측정기 4. 4대 모두 같은 래더에 주소만 다름)</figcaption>
+      <a href="media/ladder_merge_gx.png" target="_blank" rel="noopener"><img src="media/ladder_merge_gx.png" alt="GX Works2 래더 화면. 측정기4 출구 센서에 셀이 있고 합류가 비어 있으면 배출 시작, 배출 중엔 합류 사용 중 표시, 3초 타이머 뒤 표시를 끄는 회로" width="685" height="841" loading="lazy"></a>
+      <figcaption>직접 작성한 합류 순서 래더 (GX Works2 화면, 측정기 4. 4대 모두 같은 래더에 주소만 다름) · 누르면 크게 보기</figcaption>
     </figure>
     <p><b>2. 재측정 표시가 꺼지지 않음</b></p>
     <ul>
@@ -184,7 +185,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
       <li>팀 통합 운전(12.07): 89분 연속 운전, 셀 473개 검사, 팔레트 104개 출고</li>
     </ul>
     <h3>다음에 할 것</h3>
-    <p>측정기 4대에 같은 래더를 주소만 바꿔 4번 복사해서 썼다. 펑션 블록은 수업에서 배웠지만 많이 써 보지 않아 어떻게 써야 할지 헷갈려서 쓰지 않았고, 그러다 측정기 2~4에 한 줄을 빠뜨린 버그도 생겼다. 펑션 블록을 다시 공부해서 같은 동작은 한 곳에서 고칠 수 있게 짜 보려고 한다.</p>
+    <p>측정기 4대에 같은 래더를 주소만 바꿔 4번 복사해서 썼다. 펑션 블록은 수업에서 배웠지만 많이 써 보지 않아 어떻게 써야 할지 헷갈려서 쓰지 않았고, 그러다 보니 래더를 고칠 때 한 번씩 빼먹는 곳이 생겨 동작이 안 되는 경우도 있었다. 펑션 블록을 다시 공부해서 같은 동작은 한 곳에서 고칠 수 있게 짜 보려고 한다.</p>
   </div>
 
   <div class="item">
